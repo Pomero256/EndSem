@@ -1,17 +1,17 @@
 ******************************************************************************
                   TI ARM Linker PC v20.2.7                     
 ******************************************************************************
->> Linked Tue Nov 25 19:27:51 2025
+>> Linked Tue Nov 25 19:54:20 2025
 
 OUTPUT FILE NAME:   <Lab1.out>
-ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00003315
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00003385
 
 
 MEMORY CONFIGURATION
 
          name            origin    length      used     unused   attr    fill
 ----------------------  --------  ---------  --------  --------  ----  --------
-  FLASH                 00000000   00040000  000039aa  0003c656  R  X
+  FLASH                 00000000   00040000  00003a1a  0003c5e6  R  X
   SRAM                  20000000   00008000  00000474  00007b8c  RW X
 
 
@@ -19,11 +19,11 @@ SEGMENT ALLOCATION MAP
 
 run origin  load origin   length   init length attrs members
 ----------  ----------- ---------- ----------- ----- -------
-00000000    00000000    000039ac   000039ac    r-x
+00000000    00000000    00003a1c   00003a1c    r-x
   00000000    00000000    0000026c   0000026c    r-- .intvecs
-  0000026c    0000026c    00003112   00003112    r-x .text
-  00003380    00003380    00000608   00000608    r-- .const
-  00003988    00003988    00000024   00000024    r-- .cinit
+  0000026c    0000026c    00003182   00003182    r-x .text
+  000033f0    000033f0    00000608   00000608    r-- .const
+  000039f8    000039f8    00000024   00000024    r-- .cinit
 20000000    20000000    00000478   00000000    rw-
   20000000    20000000    0000026c   00000000    rw- .vtable
   20000270    20000270    00000200   00000000    rw- .stack
@@ -38,46 +38,46 @@ section   page    origin      length       input sections
 .intvecs   0    00000000    0000026c     
                   00000000    0000026c     tm4c1232h6pm_startup_ccs.obj (.intvecs)
 
-.text      0    0000026c    00003112     
+.text      0    0000026c    00003182     
                   0000026c    00000f80     sysctl.obj (.text)
                   000011ec    00000c14     gpio.obj (.text)
                   00001e00    00000840     adc.obj (.text)
                   00002640    0000062e     uart.obj (.text)
                   00002c6e    00000002     --HOLE-- [fill = 0]
                   00002c70    000003c0     interrupt.obj (.text)
-                  00003030    00000260     lab2_1.obj (.text)
-                  00003290    00000044     rtsv7M4_T_le_v4SPD16_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit:__TI_auto_init_nobinit_nopinit)
-                  000032d4    0000003e     cpu.obj (.text)
-                  00003312    00000002     --HOLE-- [fill = 0]
-                  00003314    00000034     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.text:_c_int00_noargs:_c_int00_noargs)
-                  00003348    0000001c                                   : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset:__TI_zero_init_nomemset)
-                  00003364    0000000c     tm4c1232h6pm_startup_ccs.obj (.text)
-                  00003370    00000006     sysctl.obj (.text:SysCtlDelay)
-                  00003376    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : pre_init.c.obj (.text:_system_pre_init)
-                  0000337a    00000004                                   : exit.c.obj (.text:abort:abort)
+                  00003030    000002d0     lab2_1.obj (.text)
+                  00003300    00000044     rtsv7M4_T_le_v4SPD16_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit:__TI_auto_init_nobinit_nopinit)
+                  00003344    0000003e     cpu.obj (.text)
+                  00003382    00000002     --HOLE-- [fill = 0]
+                  00003384    00000034     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.text:_c_int00_noargs:_c_int00_noargs)
+                  000033b8    0000001c                                   : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset:__TI_zero_init_nomemset)
+                  000033d4    0000000c     tm4c1232h6pm_startup_ccs.obj (.text)
+                  000033e0    00000006     sysctl.obj (.text:SysCtlDelay)
+                  000033e6    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : pre_init.c.obj (.text:_system_pre_init)
+                  000033ea    00000004                                   : exit.c.obj (.text:abort:abort)
 
-.const     0    00003380    00000608     
-                  00003380    000001b0     sysctl.obj (.const:g_pppui32XTALtoVCO)
-                  00003530    000000d8     gpio.obj (.const:g_ppui32GPIOIntMapSnowflake)
-                  00003608    000000c0     gpio.obj (.const:g_ppui32GPIOIntMapBlizzard)
-                  000036c8    0000009c     interrupt.obj (.const:g_pui32Regs)
-                  00003764    00000090     gpio.obj (.const:g_pui32GPIOBaseAddrs)
-                  000037f4    0000006c     sysctl.obj (.const:g_pui32Xtals)
-                  00003860    00000040     uart.obj (.const:g_ppui32UARTIntMap)
-                  000038a0    00000040     uart.obj (.const:g_ppui32UARTIntMapSnowflake)
-                  000038e0    00000030     sysctl.obj (.const:g_sXTALtoMEMTIM)
-                  00003910    00000020     interrupt.obj (.const:g_pui32Priority)
-                  00003930    00000014     interrupt.obj (.const:g_pui32Dii16Regs)
-                  00003944    00000014     interrupt.obj (.const:g_pui32EnRegs)
-                  00003958    00000014     interrupt.obj (.const:g_pui32PendRegs)
-                  0000396c    00000014     interrupt.obj (.const:g_pui32UnpendRegs)
-                  00003980    00000008     sysctl.obj (.const:g_pui32VCOFrequencies)
+.const     0    000033f0    00000608     
+                  000033f0    000001b0     sysctl.obj (.const:g_pppui32XTALtoVCO)
+                  000035a0    000000d8     gpio.obj (.const:g_ppui32GPIOIntMapSnowflake)
+                  00003678    000000c0     gpio.obj (.const:g_ppui32GPIOIntMapBlizzard)
+                  00003738    0000009c     interrupt.obj (.const:g_pui32Regs)
+                  000037d4    00000090     gpio.obj (.const:g_pui32GPIOBaseAddrs)
+                  00003864    0000006c     sysctl.obj (.const:g_pui32Xtals)
+                  000038d0    00000040     uart.obj (.const:g_ppui32UARTIntMap)
+                  00003910    00000040     uart.obj (.const:g_ppui32UARTIntMapSnowflake)
+                  00003950    00000030     sysctl.obj (.const:g_sXTALtoMEMTIM)
+                  00003980    00000020     interrupt.obj (.const:g_pui32Priority)
+                  000039a0    00000014     interrupt.obj (.const:g_pui32Dii16Regs)
+                  000039b4    00000014     interrupt.obj (.const:g_pui32EnRegs)
+                  000039c8    00000014     interrupt.obj (.const:g_pui32PendRegs)
+                  000039dc    00000014     interrupt.obj (.const:g_pui32UnpendRegs)
+                  000039f0    00000008     sysctl.obj (.const:g_pui32VCOFrequencies)
 
-.cinit     0    00003988    00000024     
-                  00003988    00000008     (.cinit..bss.load) [load image, compression = zero_init]
-                  00003990    00000008     (.cinit..vtable.load) [load image, compression = zero_init]
-                  00003998    00000004     (__TI_handler_table)
-                  0000399c    00000010     (__TI_cinit_table)
+.cinit     0    000039f8    00000024     
+                  000039f8    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  00003a00    00000008     (.cinit..vtable.load) [load image, compression = zero_init]
+                  00003a08    00000004     (__TI_handler_table)
+                  00003a0c    00000010     (__TI_cinit_table)
 
 .init_array 
 *          0    00000000    00000000     UNINITIALIZED
@@ -100,10 +100,10 @@ MODULE SUMMARY
        Module                         code    ro data   rw data
        ------                         ----    -------   -------
     .\
+       lab2_1.obj                     720     0         0      
        tm4c1232h6pm_startup_ccs.obj   12      620       0      
-       lab2_1.obj                     608     0         0      
     +--+------------------------------+-------+---------+---------+
-       Total:                         620     620       0      
+       Total:                         732     620       0      
                                                                
     .\driverlib\
        sysctl.obj                     3974    596       0      
@@ -127,19 +127,19 @@ MODULE SUMMARY
        Stack:                         0       0         512    
        Linker Generated:              0       36        0      
     +--+------------------------------+-------+---------+---------+
-       Grand Total:                   12558   2200      1140   
+       Grand Total:                   12670   2200      1140   
 
 
 LINKER GENERATED COPY TABLES
 
-__TI_cinit_table @ 0000399c records: 2, size/record: 8, table size: 16
-	.bss: load addr=00003988, load size=00000008 bytes, run addr=20000470, run size=00000008 bytes, compression=zero_init
-	.vtable: load addr=00003990, load size=00000008 bytes, run addr=20000000, run size=0000026c bytes, compression=zero_init
+__TI_cinit_table @ 00003a0c records: 2, size/record: 8, table size: 16
+	.bss: load addr=000039f8, load size=00000008 bytes, run addr=20000470, run size=00000008 bytes, compression=zero_init
+	.vtable: load addr=00003a00, load size=00000008 bytes, run addr=20000000, run size=0000026c bytes, compression=zero_init
 
 
 LINKER GENERATED HANDLER TABLE
 
-__TI_handler_table @ 00003998 records: 1, size/record: 4, table size: 4
+__TI_handler_table @ 00003a08 records: 1, size/record: 4, table size: 4
 	index: 0, handler: __TI_zero_init
 
 
@@ -187,13 +187,13 @@ address   name
 000021d1  ADCSoftwareOversampleConfigure    
 00002305  ADCSoftwareOversampleDataGet      
 00002223  ADCSoftwareOversampleStepConfigure
-0000337b  C$$EXIT                           
-00003309  CPUbasepriGet                     
-000032fb  CPUbasepriSet                     
-000032d5  CPUcpsid                          
-000032eb  CPUcpsie                          
-000032e1  CPUprimask                        
-000032f7  CPUwfi                            
+000033eb  C$$EXIT                           
+00003379  CPUbasepriGet                     
+0000336b  CPUbasepriSet                     
+00003345  CPUcpsid                          
+0000335b  CPUcpsie                          
+00003351  CPUprimask                        
+00003367  CPUwfi                            
 00001db1  GPIOADCTriggerDisable             
 00001d93  GPIOADCTriggerEnable              
 00001d75  GPIODMATriggerDisable             
@@ -259,7 +259,7 @@ address   name
 00002c93  IntRegister                       
 00002ffb  IntTrigger                        
 00002ce5  IntUnregister                     
-00003365  ResetISR                          
+000033d5  ResetISR                          
 000011a9  SysCtlAltClkConfig                
 000008d1  SysCtlClockFreqSet                
 00000d99  SysCtlClockGet                    
@@ -269,7 +269,7 @@ address   name
 00000f5d  SysCtlDeepSleepClockConfigSet     
 00000f3f  SysCtlDeepSleepClockSet           
 000007b5  SysCtlDeepSleepPowerSet           
-00003371  SysCtlDelay                       
+000033e1  SysCtlDelay                       
 00000363  SysCtlFlashSectorSizeGet          
 00000337  SysCtlFlashSizeGet                
 00001033  SysCtlGPIOAHBDisable              
@@ -373,26 +373,26 @@ address   name
 20000470  __STACK_END                       
 00000200  __STACK_SIZE                      
 20000470  __STACK_TOP                       
-0000399c  __TI_CINIT_Base                   
-000039ac  __TI_CINIT_Limit                  
-00003998  __TI_Handler_Table_Base           
-0000399c  __TI_Handler_Table_Limit          
-00003291  __TI_auto_init_nobinit_nopinit    
+00003a0c  __TI_CINIT_Base                   
+00003a1c  __TI_CINIT_Limit                  
+00003a08  __TI_Handler_Table_Base           
+00003a0c  __TI_Handler_Table_Limit          
+00003301  __TI_auto_init_nobinit_nopinit    
 ffffffff  __TI_pprof_out_hndl               
 ffffffff  __TI_prof_data_size               
 ffffffff  __TI_prof_data_start              
 00000000  __TI_static_base__                
-00003349  __TI_zero_init_nomemset           
+000033b9  __TI_zero_init_nomemset           
 ffffffff  __binit__                         
 ffffffff  __c_args__                        
 UNDEFED   __mpu_init                        
 20000270  __stack                           
 20000000  __start___llvm_prf_cnts           
 20000000  __stop___llvm_prf_cnts            
-00003315  _c_int00_noargs                   
+00003385  _c_int00_noargs                   
 UNDEFED   _system_post_cinit                
-00003377  _system_pre_init                  
-0000337b  abort                             
+000033e7  _system_pre_init                  
+000033eb  abort                             
 ffffffff  binit                             
 20000000  g_pfnRAMVectors                   
 00000000  g_pfnVectors                      
@@ -621,24 +621,24 @@ address   name
 0000310f  Valve_Open                        
 00003127  Valve_Close                       
 0000313f  main                              
-00003291  __TI_auto_init_nobinit_nopinit    
-000032d5  CPUcpsid                          
-000032e1  CPUprimask                        
-000032eb  CPUcpsie                          
-000032f7  CPUwfi                            
-000032fb  CPUbasepriSet                     
-00003309  CPUbasepriGet                     
-00003315  _c_int00_noargs                   
-00003349  __TI_zero_init_nomemset           
-00003365  ResetISR                          
-00003371  SysCtlDelay                       
-00003377  _system_pre_init                  
-0000337b  C$$EXIT                           
-0000337b  abort                             
-00003998  __TI_Handler_Table_Base           
-0000399c  __TI_CINIT_Base                   
-0000399c  __TI_Handler_Table_Limit          
-000039ac  __TI_CINIT_Limit                  
+00003301  __TI_auto_init_nobinit_nopinit    
+00003345  CPUcpsid                          
+00003351  CPUprimask                        
+0000335b  CPUcpsie                          
+00003367  CPUwfi                            
+0000336b  CPUbasepriSet                     
+00003379  CPUbasepriGet                     
+00003385  _c_int00_noargs                   
+000033b9  __TI_zero_init_nomemset           
+000033d5  ResetISR                          
+000033e1  SysCtlDelay                       
+000033e7  _system_pre_init                  
+000033eb  C$$EXIT                           
+000033eb  abort                             
+00003a08  __TI_Handler_Table_Base           
+00003a0c  __TI_CINIT_Base                   
+00003a0c  __TI_Handler_Table_Limit          
+00003a1c  __TI_CINIT_Limit                  
 20000000  __start___llvm_prf_cnts           
 20000000  __stop___llvm_prf_cnts            
 20000000  g_pfnRAMVectors                   

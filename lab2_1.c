@@ -129,10 +129,14 @@ int main(void)
     GPIOPinTypeGPIOOutput(GPIO_PORTF_BASE, PIN_OPEN | PIN_CLOSE);
 
     // Ensure valve is off at startup
-//    Valve_AllOff();
+    Valve_AllOff();
 
     // Buffer for ADC reading
     uint32_t adcValue[1];
+
+    // Flag to avoid repeated commands
+    // ------------------------------------------------------------
+    bool valveIsOpen = false;  // false = closed, true = open
 
     // ------------------------------------------------------------
     // Infinite loop
@@ -153,21 +157,32 @@ int main(void)
         UART_PutNumber(adcValue[0]);
         UART_PutString("\r\n");
 
-        // Compare with threshold
+        // Compare with threshold and use flag
         if (adcValue[0] > THRESHOLD)
         {
-            UART_PutString("Command: OPEN Valve\r\n");
-            Valve_Open();
+            if (!valveIsOpen) // only open if not already open
+            {
+                UART_PutString("Command: OPEN Valve\r\n");
+                Valve_Open();
+                valveIsOpen = true;
+            }
+            UART_PutString("Command: Already open Valve\r\n");
         }
         else
         {
-            UART_PutString("Command: CLOSE Valve\r\n");
-            Valve_Close();
+            if (valveIsOpen) // only close if not already closed
+            {
+                UART_PutString("Command: CLOSE Valve\r\n");
+                Valve_Close();
+                valveIsOpen = false;
+            }
+            UART_PutString("Command: Already closed Valve\r\n");
         }
 
-//        Valve_AllOff();
+        Valve_AllOff();
 
         // 250 ms delay
         SysCtlDelay(SysCtlClockGet() / 12);
     }
 }
+
