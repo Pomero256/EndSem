@@ -9,27 +9,27 @@ CMD_SRCS += \
 ../tm4c1232h6pm.cmd 
 
 C_SRCS += \
-../lab2(1).c \
+../lab2_1.c \
 ../tm4c1232h6pm_startup_ccs.c 
 
 C_DEPS += \
-./lab2(1).d \
+./lab2_1.d \
 ./tm4c1232h6pm_startup_ccs.d 
 
 OBJS += \
-./lab2(1).obj \
+./lab2_1.obj \
 ./tm4c1232h6pm_startup_ccs.obj 
 
 OBJS__QUOTED += \
-"lab2(1).obj" \
+"lab2_1.obj" \
 "tm4c1232h6pm_startup_ccs.obj" 
 
 C_DEPS__QUOTED += \
-"lab2(1).d" \
+"lab2_1.d" \
 "tm4c1232h6pm_startup_ccs.d" 
 
 C_SRCS__QUOTED += \
-"../lab2(1).c" \
+"../lab2_1.c" \
 "../tm4c1232h6pm_startup_ccs.c" 
 
 
