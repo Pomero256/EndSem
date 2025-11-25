@@ -64,8 +64,8 @@ void UART_PutNumber(uint32_t n)
 #define THRESHOLD       2048   // adjust based on your ADC readings
 
 #define VALVE_PORT      GPIO_PORTF_BASE
-#define PIN_OPEN        GPIO_PIN_3   // PF1
-#define PIN_CLOSE       GPIO_PIN_1   // PF2
+#define PIN_OPEN        GPIO_PIN_1   // PF1
+#define PIN_CLOSE       GPIO_PIN_3   // PF2
 
 void Valve_AllOff()
 {
@@ -129,7 +129,7 @@ int main(void)
     GPIOPinTypeGPIOOutput(GPIO_PORTF_BASE, PIN_OPEN | PIN_CLOSE);
 
     // Ensure valve is off at startup
-   // Valve_AllOff();
+//    Valve_AllOff();
 
     // Buffer for ADC reading
     uint32_t adcValue[1];
