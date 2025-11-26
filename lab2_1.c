@@ -30,7 +30,7 @@ void UART_PutChar(char c)
     while (UART0_FR_R & UART_FR_TXFF);
     UART0_DR_R = c;
 }
-
+a
 void UART_PutString(const char *s)
 {
     while (*s) UART_PutChar(*s++);
@@ -80,7 +80,7 @@ void Valve_Open()
     ///SysCtlDelay(SysCtlClockGet() / 3);              // 1 second
 
     // Turn off both signals to save power
-//    Valve_AllOff();
+    Valve_AllOff();
 }
 
 void Valve_Close()
@@ -91,7 +91,7 @@ void Valve_Close()
     //SysCtlDelay(SysCtlClockGet() / 3);              // 1 second
 
     // Turn off both signals to save power
-//    Valve_AllOff();
+   Valve_AllOff();
 
 }
 
@@ -111,11 +111,11 @@ int main(void)
     UART_PutString("System Started (Pulse Mode)...\r\n");
 
     // Enable ADC0 and GPIOE
-    SysCtlPeripheralEnable(SYSCTL_PERIPH_ADC0);
+    SysCtlPeripheralEnable(SYSCTL_PERIPH_ADC0); //turns on ADC0 hardware block
     SysCtlPeripheralEnable(SYSCTL_PERIPH_GPIOE);
 
     // PE3 = AIN0
-    GPIOPinTypeADC(GPIO_PORTE_BASE, GPIO_PIN_3);
+    GPIOPinTypeADC(GPIO_PORTE_BASE, GPIO_PIN_3);//sets PE3 as analog input
 
     // Configure ADC sequencer 3
     ADCSequenceConfigure(ADC0_BASE, 3, ADC_TRIGGER_PROCESSOR, 0);
@@ -143,14 +143,14 @@ int main(void)
     // ------------------------------------------------------------
     while (1)
     {
-        ADCProcessorTrigger(ADC0_BASE, 3);
+        ADCProcessorTrigger(ADC0_BASE, 3);//ADC reads sensor val
 
         while (!ADCIntStatus(ADC0_BASE, 3, false))
         {
         }
 
         ADCIntClear(ADC0_BASE, 3);
-        ADCSequenceDataGet(ADC0_BASE, 3, adcValue);
+        ADCSequenceDataGet(ADC0_BASE, 3, adcValue);//get sensor data
 
         // Print ADC value
         UART_PutString("AIN0 = ");
